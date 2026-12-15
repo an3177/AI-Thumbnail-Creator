@@ -39,7 +39,7 @@ export async function subscribeToJob(jobId, {onThumbnailReady, onThubnailFailed,
     })
 
     es.addEventListener("thumbnail_failed", (event)=>{
-        onThubnailFailed(JSON.parse(event.data));
+        onThumbnailFailed(JSON.parse(event.data));
     })
 
     es.addEventListener("job_completed", (event)=>{
