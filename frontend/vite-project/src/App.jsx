@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ThumbnailCard from "./components/ThumbnailCard"
+import ThumbnailGallery from "./components/ThumbnailGallery"
 import './App.css'
 
 function App() {
