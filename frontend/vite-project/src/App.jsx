@@ -3,12 +3,55 @@ import ThumbnailCard from "./components/ThumbnailCard"
 import ThumbnailGallery from "./components/ThumbnailGallery"
 import UploadForm from "./components/UploadForm"
 import './App.css'
+import {uploadHeadshot, createjob, subscribeToJob} from "./api.js"
 
 function App() {
 
-  function handleSubmit(formData)
+  async function handleSubmit(prompt, numThumbnails, headshotFile)
   {
-    console.log(formData);
+    let headshotUrl = null;
+    if (!headshotFile){
+      alert("Please upload a headshot file");
+      return;
+    }
+
+    try{
+      const uploadResponse = await uploadHeadshot(headshotFile);
+      headshotUrl = uploadResponse.url;
+    }
+    catch(e){
+      console.error("Error uploading headshot:", e);
+      return;
+    }
+    
+    let jobResponse;
+    try{
+      jobResponse = await createjob({prompt, numThumbnails, headshotUrl});
+    }
+    catch(e){
+      console.error("Error creating job:", e);
+      return;
+    }
+
+    const jobId = jobResponse.job_id;
+    console.log("Job created with ID:", jobId);
+    
+    subscribeToJob(jobId, {
+      onThumbnailReady: (data)=>{
+        console.log("Thumbnail ready:", data);
+        setThumbnails((prevThumbnails)=>[...prevThumbnails, ...data]);
+      },
+      onThumbnailFailed: (data)=>{
+        setThumbnails((prevThumbnails)=>[...prevThumbnails, ...data]);
+      },
+      onJobComplete: (data)=>{
+        console.log("Job completed:", data);
+      },
+      onError: (event)=>{
+        console.error("Error in job subscription:", event);
+      }
+    })
+
   }
 
   const [thumbnails, setThumbnails] = useState([]);
@@ -30,4 +73,4 @@ function App() {
     </div>
   )
 }
-export default App
+export default App;

@@ -31,7 +31,7 @@ export async function createjob({prompt, numThumbnails, headshotUrl}){
     return res.json();
 }
 
-export async function subscribeToJob(jobId, {onThumbnailReady, onThubnailFailed, onJobComplete, onError}){
+export async function subscribeToJob(jobId, {onThumbnailReady, onThumbnailFailed, onJobComplete, onError}){
     const es = new EventSource(`${API_BASE}/jobs/${jobId}/stream`);
 
     es.addEventListener("thumbnail_ready", (event)=>{

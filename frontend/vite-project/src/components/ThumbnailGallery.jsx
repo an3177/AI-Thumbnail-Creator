@@ -4,7 +4,7 @@ function ThumbnailGallery({thumbnails}){
         <div className="thumbnail-gallery">
             <h1>Thumbnail Gallery</h1>
             {thumbnails.map((thumbnail)=>(
-                <ThumbnailCard key={thumbnail.id} thumbnailUrl={thumbnail.url}/>
+                <ThumbnailCard key={thumbnail.thumbnail_id} thumbnailUrl={thumbnail.imagekit_url}/>
             ))}
         </div>
     )
