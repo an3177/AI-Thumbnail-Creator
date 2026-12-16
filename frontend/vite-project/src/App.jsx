@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import ThumbnailCard from "./components/ThumbnailCard"
 import ThumbnailGallery from "./components/ThumbnailGallery"
 import UploadForm from "./components/UploadForm"
 import './App.css'
@@ -31,7 +30,7 @@ function App() {
     let jobResponse;
     try{
       jobResponse = await createjob({prompt, numThumbnails, headshotUrl});
-      setStatus("job_created");
+      setStatus("generating thumnnails");
     }
     catch(e){
       console.error("Error creating job:", e);
@@ -42,33 +41,39 @@ function App() {
     const jobId = jobResponse.job_id;
     console.log("Job created with ID:", jobId);
     
-    await new Promise((resolve, reject) => {
-      subscribeToJob(jobId, {
-        onThumbnailReady: (data) => {
-          setThumbnails((prev) => [
-            ...prev,
-            { ...data, status: "ready" }
-          ]);
-        },
+    try {
+      await new Promise((resolve, reject) => {
+        subscribeToJob(jobId, {
+          onThumbnailReady: (data) => {
+            setThumbnails((prev) => [
+              ...prev,
+              { ...data, status: "ready" }
+            ]);
+          },
 
-        onThumbnailFailed: (data) => {
-          setThumbnails((prev) => [
-            ...prev,
-            { ...data, status: "failed" }
-          ]);
-        },
+          onThumbnailFailed: (data) => {
+            setThumbnails((prev) => [
+              ...prev,
+              { ...data, status: "failed" }
+            ]);
+          },
 
-        onJobComplete: () => {
-          setStatus("Done");
-          resolve();
-        },
+          onJobComplete: () => {
+            setStatus("Done");
+            resolve();
+          },
 
-        onError: (error) => {
-          setStatus("Error Occured");
-          reject(error);
-        }
-      })
-    });
+          onError: (error) => {
+            setStatus("Error Occurred");
+            reject(error);
+          }
+        });
+      });
+    } 
+  catch (error) {
+  console.error("SSE error:", error);
+  setStatus("Error Occurred");
+}
   }
 
   const [thumbnails, setThumbnails] = useState([]);
