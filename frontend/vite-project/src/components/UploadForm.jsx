@@ -3,9 +3,15 @@ import {useState} from "react";
 function UploadForm() {
     const [prompt, setPrompt] = useState("");
     const [numThumbnails, setNumThumbnails] = useState(3);
+    const [headshotFile, setHeadshotFile] = useState(null);
+
+    function handleSubmit(e){
+        e.preventDefault();
+        console.log(prompt, numThumbnails, headshotFile);
+    }
 
     return(
-        <div className="upload-form">
+        <form onSubmit={handleSubmit}className="upload-form">
             <h1>Upload Form</h1>
             <textarea rows="4" cols="50" value={prompt} 
             onChange={(e)=>setPrompt(e.target.value)} placeholder="Enter prompt here..."/>
@@ -18,6 +24,10 @@ function UploadForm() {
                 <option value={3}>3</option>
             </select>
 
-        </div>
+            <input type="file" accept="image/*" onChange={(e)=>setHeadshotFile(e.target.files[0])}/>
+            <button type="submit">Generate Thumbnails</button>
+        </form>
     )
 }
+
+export default UploadForm;
