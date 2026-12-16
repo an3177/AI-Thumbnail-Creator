@@ -7,51 +7,68 @@ import {uploadHeadshot, createjob, subscribeToJob} from "./api.js"
 
 function App() {
 
+  const [status, setStatus] = useState("idle");
+
   async function handleSubmit(prompt, numThumbnails, headshotFile)
   {
     let headshotUrl = null;
-    if (!headshotFile){
-      alert("Please upload a headshot file");
+    if (!headshotFile || !prompt){
+      alert("Please upload a headshot file or enter a prompt before submitting.");
       return;
     }
 
     try{
       const uploadResponse = await uploadHeadshot(headshotFile);
       headshotUrl = uploadResponse.url;
+      setStatus("headshot_uploaded");
     }
     catch(e){
       console.error("Error uploading headshot:", e);
+      setStatus("upload_failed");
       return;
     }
     
     let jobResponse;
     try{
       jobResponse = await createjob({prompt, numThumbnails, headshotUrl});
+      setStatus("job_created");
     }
     catch(e){
       console.error("Error creating job:", e);
+      setStatus("job_creation_failed");
       return;
     }
 
     const jobId = jobResponse.job_id;
     console.log("Job created with ID:", jobId);
     
-    subscribeToJob(jobId, {
-      onThumbnailReady: (data)=>{
-        console.log("Thumbnail ready:", data);
-        setThumbnails((prevThumbnails)=>[...prevThumbnails, ...data]);
-      },
-      onThumbnailFailed: (data)=>{
-        setThumbnails((prevThumbnails)=>[...prevThumbnails, ...data]);
-      },
-      onJobComplete: (data)=>{
-        console.log("Job completed:", data);
-      },
-      onError: (event)=>{
-        console.error("Error in job subscription:", event);
-      }
-    })
+    await new Promise((resolve, reject) => {
+      subscribeToJob(jobId, {
+        onThumbnailReady: (data) => {
+          setThumbnails((prev) => [
+            ...prev,
+            { ...data, status: "ready" }
+          ]);
+        },
 
+        onThumbnailFailed: (data) => {
+          setThumbnails((prev) => [
+            ...prev,
+            { ...data, status: "failed" }
+          ]);
+        },
+
+        onJobComplete: () => {
+          setStatus("Done");
+          resolve();
+        },
+
+        onError: (error) => {
+          setStatus("Error Occured");
+          reject(error);
+        }
+      })
+    });
   }
 
   const [thumbnails, setThumbnails] = useState([]);
