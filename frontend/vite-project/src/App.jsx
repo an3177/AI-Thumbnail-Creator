@@ -1,9 +1,18 @@
 import { useState } from 'react'
 import ThumbnailCard from "./components/ThumbnailCard"
 import ThumbnailGallery from "./components/ThumbnailGallery"
+import UploadForm from "./components/UploadForm"
 import './App.css'
 
 function App() {
+
+  function handleSubmit(formData)
+  {
+    console.log(formData);
+  }
+
+  const [thumbnails, setThumbnails] = useState([]);
+
   return (
     <div className="homescreen">
       <header>
@@ -14,7 +23,8 @@ function App() {
 
       <main>
         <div>
-          <ThumbnailGallery thumbnails={[]} />
+          <UploadForm onSubmit={handleSubmit} />
+          <ThumbnailGallery thumbnails={thumbnails} />
         </div>
       </main>
     </div>

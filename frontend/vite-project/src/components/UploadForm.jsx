@@ -1,17 +1,17 @@
 import {useState} from "react";
 
-function UploadForm() {
+function UploadForm({onSubmit}) {
     const [prompt, setPrompt] = useState("");
     const [numThumbnails, setNumThumbnails] = useState(3);
     const [headshotFile, setHeadshotFile] = useState(null);
 
     function handleSubmit(e){
         e.preventDefault();
-        console.log(prompt, numThumbnails, headshotFile);
+        onSubmit({prompt, numThumbnails, headshotFile});
     }
 
     return(
-        <form onSubmit={handleSubmit}className="upload-form">
+        <form onSubmit={handleSubmit} className="upload-form">
             <h1>Upload Form</h1>
             <textarea rows="4" cols="50" value={prompt} 
             onChange={(e)=>setPrompt(e.target.value)} placeholder="Enter prompt here..."/>
