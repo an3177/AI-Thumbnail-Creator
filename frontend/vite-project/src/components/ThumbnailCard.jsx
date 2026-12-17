@@ -1,11 +1,11 @@
 
 
-function ThumbnailCard ({ thumbnailUrl }) {
+function ThumbnailCard ({ thumbnailUrl, thumbstatus }) {
 
     return (
         <div className="thumbnail-card">
             <img src={thumbnailUrl} alt="Thumbnail Preview" />
-            <p>{thumbnailUrl.status}</p>
+            <p>{thumbstatus}</p>
         </div>
     )
 }

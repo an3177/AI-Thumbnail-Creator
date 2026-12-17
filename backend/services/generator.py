@@ -48,13 +48,13 @@ async def generate_single_thumbnail(thumbnail_id:str, prompt:str, headshot_url: 
            session.commit()
         logger.info(f"Thumbnail {thumbnail_id} generated and uploaded successfully")
     except Exception as e:
-        logger.error(f"Error generating thumbnail {thumbnail_id}: {e}")
+        logger.exception("Error generating thumbnail %s", thumbnail_id)
         with Session(engine) as session:
-           thumb = session.get(Thumbnail, thumbnail_id)
-           thumb.status = "error"
-           thumb.error_message = str(e)[:500]
-           session.add(thumb)
-           session.commit()
+            thumb = session.get(Thumbnail, thumbnail_id)
+            thumb.status = "error"
+            thumb.error_message = repr(e)[:500]
+            session.add(thumb)
+            session.commit()
 
 async def process_job(job_id:str):
    #mark job as processing

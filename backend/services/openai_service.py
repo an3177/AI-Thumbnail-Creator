@@ -20,7 +20,8 @@ async def generate_thumbnail(prompt: str, style_prompt:str, headshot_url:str) ->
         "shown in the provided reference headshot photo. Keep their likeness accurate"
     )
 
-    async with httpx.AsyncClient() as http:
+    timeout = httpx.Timeout(180.0, connect=20.0)
+    async with httpx.AsyncClient(timeout=timeout) as http:
         response = await http.post(
             "https://gen.pollinations.ai/v1/images/edits",
             headers={
@@ -45,7 +46,7 @@ async def generate_thumbnail(prompt: str, style_prompt:str, headshot_url:str) ->
         if not image_base64:
             raise RuntimeError("Pollinations did no return image data")
 
-        return base64.decode(image_base64)
+        return base64.b64decode(image_base64)
         
 
 '''
