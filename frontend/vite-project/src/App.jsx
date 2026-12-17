@@ -7,10 +7,12 @@ import {uploadHeadshot, createjob, subscribeToJob} from "./api.js"
 function App() {
 
   const [status, setStatus] = useState("idle");
+  const [thumbnails, setThumbnails] = useState([]);
 
   async function handleSubmit(prompt, numThumbnails, headshotFile)
   {
     let headshotUrl = null;
+    setThumbnails([]);
     if (!headshotFile || !prompt){
       alert("Please upload a headshot file or enter a prompt before submitting.");
       return;
@@ -70,13 +72,11 @@ function App() {
         });
       });
     } 
-  catch (error) {
-  console.error("SSE error:", error);
-  setStatus("Error Occurred");
-}
+    catch (error) {
+      console.error("SSE error:", error);
+      setStatus("Error Occurred");
+    }
   }
-
-  const [thumbnails, setThumbnails] = useState([]);
 
   return (
     <div className="homescreen">
