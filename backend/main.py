@@ -2,8 +2,8 @@ import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from database import create_tables
-from routes import router
+from .database import create_tables
+from .routes import router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
