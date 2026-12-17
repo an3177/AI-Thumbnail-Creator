@@ -48,7 +48,7 @@ async def upload_headshot(file: UploadFile = File(...)):
     )
     return {"url": url}
 
-@router.post("/job", response_model=CreateJobResponse)
+@router.post("/jobs", response_model=CreateJobResponse)
 async def create_job(request: CreateJobRequest, db: Session = Depends(get_session)):
     if request.num_thumbnails < 1 or request.num_thumbnails > 3:
         raise HTTPException(status_code = 400, detail="num_thumbnails must be between 1 and 3")
@@ -105,13 +105,13 @@ def get_job(job_id: str, session: Session = Depends(get_session)):
 @router.get("/jobs/{job_id}/stream")
 async def stream_job(job_id:str):
     async def event_generator():
-        from database import engine
+        from .database import engine
         sent_thumbnails = set()
         while True:
             with Session(engine) as session:
                 job = session.get(Job, job_id)
                 if not job:
-                    yield f"event: error\ndata: {json.dumps({'error': "Job not found"})}"
+                    yield f"event: error\ndata: {json.dumps({'error': 'Job not found'})}\n\n"
                     return
                 thumbnails = session.exec(
                     select(Thumbnail).where(Thumbnail.job_id == job_id)
@@ -128,7 +128,7 @@ async def stream_job(job_id:str):
                             "imagekit_url": t.imagekit_url,
                             "variants": variants
                         })
-                        yield f"event: thumbnail_ready\n data: {data}"
+                        yield f"event: thumbnail_ready\ndata: {data}\n\n"
                         sent_thumbnails.add(t.id)
                     elif t.status == "error":
                         data = json.dumps({
@@ -136,12 +136,12 @@ async def stream_job(job_id:str):
                             "style_name": t.style_name,
                             "error": t.error_message
                             })
-                        yield f"event: thumbnail_failed\n data: {data}"
+                        yield f"event: thumbnail_failed\ndata: {data}\n\n"
                         sent_thumbnails.add(t.id)
-                all_done = all(t.status in ("uploaded", "failed") for t in thumbnails)
+                all_done = all(t.status in ("uploaded", "error") for t in thumbnails)
                 if all_done and len(sent_thumbnails) == len(thumbnails):
                     data = json.dumps({"job_id": job_id, "status": job.status})
-                    yield f"event: job_completed\n data: {data}"
+                    yield f"event: job_completed\ndata: {data}\n\n"
                     return
 
             await asyncio.sleep(1.5)

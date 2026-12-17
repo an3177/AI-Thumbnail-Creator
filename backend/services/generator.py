@@ -15,7 +15,7 @@ STYLES = {
     "vibrant": "Bright colors and bold typography"
 }
 
-STYLE_ORDER =[]
+STYLE_ORDER = list(STYLES)
 
 async def generate_single_thumbnail(thumbnail_id:str, prompt:str, headshot_url: str):
     # DB mark _> generating

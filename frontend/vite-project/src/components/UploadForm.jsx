@@ -7,7 +7,7 @@ function UploadForm({onSubmit}) {
 
     function handleSubmit(e){
         e.preventDefault();
-        onSubmit({prompt, numThumbnails, headshotFile});
+        onSubmit(prompt, numThumbnails, headshotFile);
     }
 
     return(
