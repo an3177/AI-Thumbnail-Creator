@@ -1,4 +1,5 @@
 import ThumbnailCard from "./ThumbnailCard";
+import './ThumbnailGallery.css'
 
 function ThumbnailGallery({thumbnails}){
     //thumbnails will look like this: [{id: 1, url: "https://example.com/thumbnail1.jpg"}, {id: 2, url: "https://example.com/thumbnail2.jpg"}]
