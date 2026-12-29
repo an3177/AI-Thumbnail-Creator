@@ -29,6 +29,30 @@ p{
     font-size: 1.5rem;
 }
 
+.other-inputs{
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+button.input-change,
+.input-change[type="file"]::file-selector-button{
+    background-color: rgb(50, 50, 161);
+    color: white;
+    border: 0;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
+.input-change{
+    font-size:1rem;
+}
+
+
 .submit-button{
     margin-top: 1rem;
 }
