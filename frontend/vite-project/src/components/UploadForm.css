@@ -56,3 +56,25 @@ button.input-change,
 .submit-button{
     margin-top: 1rem;
 }
+
+@media (max-width: 1000px) {
+    .container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .container header {
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+
+    .container textarea {
+        box-sizing: border-box;
+        width: 80%;
+    }
+
+    .container img {
+        justify-self: center;
+        width: 80%;
+        height: 90%;
+    }
+}
