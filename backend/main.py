@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import create_tables
 from .routes import router
+import uvicorn
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -24,3 +25,6 @@ app.add_middleware(
 )
 
 app.include_router(router)
+
+def main():
+    uvicorn.run(app, host="0.0.0.0", port=8000)
