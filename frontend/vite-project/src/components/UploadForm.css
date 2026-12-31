@@ -1,80 +1,167 @@
-textarea {
-    border-radius: 0.5rem;
+.upload-form {
+    padding: 1rem 1.5rem 3rem;
+    color: #fff;
 }
 
-.container img {
-    width: 80%;
-    height: auto;
-    object-fit: contain;
-}
-
-.container{
+.upload-form .container {
+    width: min(100%, 74rem);
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3rem;
     align-items: center;
-    padding-top: 2rem;
+    padding-top: 1.5rem;
 }
 
-.container header {
-    padding-left: 40%;
+.upload-form .container header {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
 }
 
-h1{
-    font-size: 3rem;
-    margin-bottom: 0;
+.upload-form h1 {
+    margin: 0;
+    font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+    font-size: 2.75rem;
+    line-height: 1.05;
 }
 
-p{
-    font-size: 1.5rem;
+.upload-form p {
+    margin: 0.75rem 0 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.125rem;
+    line-height: 1.5;
 }
 
-.other-inputs{
-    display:flex;
-    flex-direction: row;
-    justify-content: center;
+.upload-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 12rem;
+    padding: 1rem 1.125rem;
+    resize: vertical;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 0.875rem;
+    background: #fff;
+    color: #182a36;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    box-shadow: 0 0.75rem 2rem rgba(24, 20, 62, 0.12);
+}
+
+.upload-form textarea:focus-visible,
+.upload-form .input-change:focus-visible,
+.upload-form .submit-button:focus-visible {
+    outline: 3px solid #a9f0d1;
+    outline-offset: 3px;
+}
+
+.upload-form .other-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
+    gap: 0.75rem;
 }
 
-button.input-change,
-.input-change[type="file"]::file-selector-button{
-    background-color: rgb(50, 50, 161);
-    color: white;
+.upload-form .input-change {
+    box-sizing: border-box;
+    font-size: 1rem;
+    font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+}
+
+.upload-form select.input-change,
+.upload-form input[type="file"].input-change {
+    min-height: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.upload-form select.input-change {
+    padding: 0.7rem 2.25rem 0.7rem 0.9rem;
+}
+
+.upload-form select.input-change option {
+    color: #182a36;
+}
+
+.upload-form input[type="file"].input-change {
+    min-width: 0;
+    flex: 1 1 16rem;
+    padding: 0.35rem;
+}
+
+.upload-form input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.5rem 0.75rem;
     border: 0;
     border-radius: 0.5rem;
-    padding: 0.75rem 1rem;
+    background-color: #a9f0d1;
+    color: #183c39;
+    font: inherit;
+    cursor: pointer;
+}
+
+.upload-form .container > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 1.25rem;
+    box-shadow: 0 1.5rem 3.5rem rgba(24, 20, 62, 0.28);
+}
+
+.upload-form .submit-button {
+    display: block;
+    min-height: 3.25rem;
+    margin: 1.5rem auto 0;
+    padding: 0.8rem 1.4rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: #d7fa72;
+    color: #20342d;
     font-size: 1rem;
-    font-family: "Comic Sans MS", "Comic Sans", cursive;
-}
-.input-change{
-    font-size:1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
 }
 
-
-.submit-button{
-    margin-top: 1rem;
+.upload-form .submit-button:hover {
+    background: #c7ed5c;
+    transform: translateY(-2px);
 }
 
 @media (max-width: 1000px) {
-    .container {
+    .upload-form .container {
         grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
     }
 
-    .container header {
-        padding-left: 0;
-        margin-bottom: 0;
-    }
-
-    .container textarea {
-        box-sizing: border-box;
-        width: 80%;
-    }
-
-    .container img {
+    .upload-form .container > img {
         justify-self: center;
-        width: 80%;
-        height: 90%;
+        width: min(100%, 42rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .upload-form {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .upload-form h1 {
+        font-size: 2.25rem;
+    }
+
+    .upload-form .other-inputs {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .upload-form select.input-change,
+    .upload-form input[type="file"].input-change {
+        width: 100%;
     }
 }
