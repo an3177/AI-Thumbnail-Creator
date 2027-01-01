@@ -1,2 +1,5 @@
 .env
 venv
+backend/__pycache__
+backend/services/__pycache__
+backend/tests/__pycache__
